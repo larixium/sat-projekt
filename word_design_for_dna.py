@@ -246,11 +246,17 @@ def hamming_distance(a, b):
 
 
 def complement(word):
-    return word.translate(str.maketrans("ACGT", "TGCA"))
+    letters = {"A": "T", "T": "A", "C": "G", "G": "C"}
+    result = ""
+
+    for b in word:
+        result += letters[b]
+
+    return result
 
 
 def validate(words):
-    
+
     if len(words) != NR_WORDS:
         return False
 
