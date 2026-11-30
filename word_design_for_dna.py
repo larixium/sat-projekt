@@ -228,6 +228,63 @@ def print_result(result):
     print()
     print("Number of words: " + str(len(words)))
 
+    # check whether the decoded solution satisfies all conditions
+    if validate(words):
+        print("The solution is valid.")
+    else:
+        raise RuntimeError("The solution is invalid.")
+
+
+def hamming_distance(a, b):
+    distance = 0
+
+    for p in range(WORD_LENGTH):
+        if a[p] != b[p]:
+            distance += 1
+
+    return distance
+
+
+def complement(word):
+    return word.translate(str.maketrans("ACGT", "TGCA"))
+
+
+def validate(words):
+    
+    if len(words) != NR_WORDS:
+        return False
+
+    for word in words:
+        if len(word) != WORD_LENGTH:
+            return False
+
+        for b in word:
+            if b not in ALPHABET:
+                return False
+
+    for word in words:
+        count = 0
+
+        for b in word:
+            if b == 'C' or b == 'G':
+                count += 1
+
+        if count != 4:
+            return False
+
+    for i in range(NR_WORDS):
+        for j in range(i+1, NR_WORDS):
+            if hamming_distance(words[i], words[j]) < 4:
+                return False
+
+    for i in range(NR_WORDS):
+        for j in range(i, NR_WORDS):
+            if hamming_distance(words[i][::-1],
+                                complement(words[j])) < 4:
+                return False
+
+    return True
+
 
 if __name__ == "__main__":
 
